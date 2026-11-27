@@ -1,15 +1,31 @@
-<p align="center"><img src="assets/logo.svg" width="110" alt="DataBridge CLI logo"></p>
-<h1 align="center">DataBridge CLI</h1>
-<p align="center"><strong>Simple, predictable local table operations from a terminal.</strong></p>
+![DataBridge CLI terminal interface — CSV to JSON, local computation](assets/logo.svg)
 
-<p align="center">
-  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python 3.10+"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-22c55e" alt="MIT"></a>
-  <img src="https://img.shields.io/badge/Runtime%20dependencies-0-0d9488" alt="Zero runtime dependencies">
-  <img src="https://img.shields.io/badge/Version-0.1.0-6366f1" alt="Version 0.1.0">
-</p>
+# DataBridge CLI
 
-DataBridge is a compact CSV/JSON toolkit that provides explicit, typed commands, predictable output and useful validation. It is written in Python using only the standard library at runtime. It works offline and is deliberately not a general-purpose application control framework.
+`python >= 3.10` · **0 runtime dependencies** · [MIT](LICENSE) · v0.1.0
+
+A local CSV/JSON toolkit built around explicit terminal commands. Validate the shape of a table, inspect columns, convert formats and export Markdown without a spreadsheet application.
+
+---
+
+## A terminal-first workflow
+
+```console
+$ python -m databridge validate examples/inventory.csv
+{
+  "valid": true,
+  "rows": 3,
+  "columns": [
+    "item",
+    "quantity",
+    "location"
+  ]
+}
+```
+
+**Input → Inspect → Transform → Export**
+
+The output of a successful validation is JSON. CSV data stays text, preserving values such as leading zeros. Conversion and export work offline with the Python standard library. DataBridge is deliberately not a general-purpose application control framework.
 
 ## Quick start
 
