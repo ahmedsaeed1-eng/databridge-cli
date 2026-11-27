@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">DataBridge CLI logo</title>
+  <rect width="128" height="128" rx="25" fill="#101d30"/>
+  <rect x="18" y="32" width="30" height="64" rx="5" fill="#223f54" stroke="#64d7c8" stroke-width="3"/>
+  <path d="M27 48h12M27 58h12M27 68h12M27 78h12" stroke="#64d7c8" stroke-width="3" stroke-linecap="round"/>
+  <rect x="80" y="32" width="30" height="64" rx="5" fill="#223f54" stroke="#66b8ff" stroke-width="3"/>
+  <path d="M87 49l5 5-5 5M98 69h5M87 79h16" fill="none" stroke="#66b8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M49 68c6-12 24-12 30 0M49 77h30" fill="none" stroke="#f2c879" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="64" cy="56" r="4" fill="#f2c879"/>
+</svg>
