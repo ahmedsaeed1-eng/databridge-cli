@@ -1,0 +1,4 @@
+item,quantity,location
+Router,5,Warehouse A
+Switch,8,Warehouse B
+Cable,25,Warehouse A
