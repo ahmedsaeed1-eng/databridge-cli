@@ -4,6 +4,8 @@
 
 `python >= 3.10` · **0 runtime dependencies** · [MIT](LICENSE) · v0.1.0
 
+[![GitHub stars](https://img.shields.io/github/stars/ahmedsaeed1-eng/databridge-cli?style=flat-square&color=23865c)](https://github.com/ahmedsaeed1-eng/databridge-cli/stargazers)
+
 A local CSV/JSON toolkit built around explicit terminal commands. Validate the shape of a table, inspect columns, convert formats and export Markdown without a spreadsheet application.
 
 ---
