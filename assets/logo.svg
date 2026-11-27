@@ -1,10 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
-  <title id="title">DataBridge CLI logo</title>
-  <rect width="128" height="128" rx="25" fill="#101d30"/>
-  <rect x="18" y="32" width="30" height="64" rx="5" fill="#223f54" stroke="#64d7c8" stroke-width="3"/>
-  <path d="M27 48h12M27 58h12M27 68h12M27 78h12" stroke="#64d7c8" stroke-width="3" stroke-linecap="round"/>
-  <rect x="80" y="32" width="30" height="64" rx="5" fill="#223f54" stroke="#66b8ff" stroke-width="3"/>
-  <path d="M87 49l5 5-5 5M98 69h5M87 79h16" fill="none" stroke="#66b8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M49 68c6-12 24-12 30 0M49 77h30" fill="none" stroke="#f2c879" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="64" cy="56" r="4" fill="#f2c879"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="350" viewBox="0 0 920 350" role="img" aria-labelledby="title description">
+<title id="title">DataBridge CLI</title><desc id="description">Terminal interface displaying a successful local inventory validation and conversion workflow.</desc>
+<rect width="920" height="350" rx="18" fill="#081411"/>
+<rect x="25" y="24" width="870" height="302" rx="10" fill="#101f1b" stroke="#345249"/>
+<path d="M25 67h870" stroke="#345249"/>
+<circle cx="48" cy="46" r="5" fill="#fb7185"/><circle cx="66" cy="46" r="5" fill="#fbbf24"/><circle cx="84" cy="46" r="5" fill="#34d399"/>
+<g font-family="Consolas, 'Courier New', monospace">
+<text x="460" y="51" fill="#a7bfb3" font-size="13" text-anchor="middle">databridge / local shell</text>
+<path d="M61 95l17 14-17 14M86 124h22" stroke="#53efa7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="123" y="123" font-size="34" font-weight="bold" fill="#eefcf4">DataBridge</text>
+<text x="343" y="123" font-size="16" fill="#53efa7">CLI</text>
+<text x="61" y="159" font-size="16" fill="#9aafa6">tables in. structured data out.</text>
+<text x="61" y="195" font-size="16" fill="#53efa7">$</text>
+<text x="81" y="195" font-size="16" fill="#e9fff0">python -m databridge validate examples/inventory.csv</text>
+<text x="61" y="228" fill="#a7bfb3" font-size="16">{</text>
+<text x="85" y="250" fill="#a7bfb3" font-size="16">"valid":</text><text x="180" y="250" fill="#53efa7" font-size="16">true,</text>
+<text x="85" y="273" fill="#a7bfb3" font-size="16">"rows":</text><text x="180" y="273" fill="#fbbf24" font-size="16">3, …</text>
+<text x="61" y="296" fill="#a7bfb3" font-size="16">}</text>
+<path d="M590 223h255M590 282h255" stroke="#345249"/>
+<text x="590" y="244" fill="#a7bfb3" font-size="12">INPUT</text><text x="590" y="267" fill="#f5fff7" font-size="18">CSV</text>
+<path d="M668 256h60m-8-7 8 7-8 7" fill="none" stroke="#53efa7" stroke-width="2"/>
+<text x="760" y="244" fill="#a7bfb3" font-size="12">OUTPUT FORMAT</text><text x="760" y="267" fill="#f5fff7" font-size="18">JSON</text>
+<text x="590" y="306" fill="#789387" font-size="12">STANDARD LIBRARY  /  OFFLINE</text>
+</g></svg>
