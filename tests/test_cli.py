@@ -17,20 +17,31 @@ class CLITests(unittest.TestCase):
         self.csv.write_text("a,b\n1,hello\n2,world\n", encoding="utf-8")
 
     def run_cli(self, *args):
-        return subprocess.run([sys.executable, "-m", "databridge", *map(str, args)],
-                              cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+        return subprocess.run(
+            [sys.executable, "-m", "databridge", *map(str, args)],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
 
     def test_validate_and_select(self):
         result = self.run_cli("validate", self.csv)
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(json.loads(result.stdout), {"valid": True, "rows": 2, "columns": ["a", "b"]})
-        result = self.run_cli("select", self.csv, "--column", "b", "--column", "a", "--to", "json")
+        self.assertEqual(
+            json.loads(result.stdout), {"valid": True, "rows": 2, "columns": ["a", "b"]}
+        )
+        result = self.run_cli(
+            "select", self.csv, "--column", "b", "--column", "a", "--to", "json"
+        )
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(list(json.loads(result.stdout)[0]), ["b", "a"])
 
     def test_dry_run_and_no_overwrite(self):
         target = self.folder / "out.json"
-        result = self.run_cli("convert", self.csv, "--to", "json", "-o", target, "--dry-run")
+        result = self.run_cli(
+            "convert", self.csv, "--to", "json", "-o", target, "--dry-run"
+        )
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(json.loads(result.stdout)["writes"], 0)
         self.assertFalse(target.exists())

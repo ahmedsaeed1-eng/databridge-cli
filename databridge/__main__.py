@@ -1,4 +1,5 @@
 """Command-line front end: explicit paths, no external programs or services."""
+
 from __future__ import annotations
 
 import argparse
@@ -9,31 +10,62 @@ from typing import Any
 
 from . import __version__
 from .core import (
-    DataError, parse_csv, parse_json, read_text, render_csv, render_json,
-    render_markdown, select, summarize,
+    DataError,
+    parse_csv,
+    parse_json,
+    read_text,
+    render_csv,
+    render_json,
+    render_markdown,
+    select,
+    summarize,
+    validate_delimiter,
 )
 
 
 def parser() -> argparse.ArgumentParser:
-    root = argparse.ArgumentParser(prog="databridge", description="Local CSV and JSON table tools")
+    root = argparse.ArgumentParser(
+        prog="databridge", description="Local CSV and JSON table tools"
+    )
     root.add_argument("--version", action="version", version=__version__)
     sub = root.add_subparsers(dest="command", required=True)
     for name, desc in (
-        ("validate", "Validate input and report shape"), ("summary", "Report column types and missing values"),
-        ("convert", "Convert a table to CSV or JSON"), ("select", "Select and reorder named columns"),
+        ("validate", "Validate input and report shape"),
+        ("summary", "Report column types and missing values"),
+        ("convert", "Convert a table to CSV or JSON"),
+        ("select", "Select and reorder named columns"),
         ("markdown", "Export a Markdown table"),
     ):
         cmd = sub.add_parser(name, help=desc)
         cmd.add_argument("input", type=Path)
-        cmd.add_argument("--input-format", choices=("csv", "json"), help="Override filename inference")
-        cmd.add_argument("--delimiter", default=",", help="Single-character CSV delimiter (default comma)")
+        cmd.add_argument(
+            "--input-format",
+            choices=("csv", "json"),
+            help="Override filename inference",
+        )
+        cmd.add_argument(
+            "--delimiter",
+            default=",",
+            help="Single-character CSV delimiter (default comma)",
+        )
         if name in ("convert", "select", "markdown"):
-            cmd.add_argument("-o", "--output", type=Path, help="Write a new file instead of stdout")
-            cmd.add_argument("--dry-run", action="store_true", help="Validate and show output size without writing")
+            cmd.add_argument(
+                "-o", "--output", type=Path, help="Write a new file instead of stdout"
+            )
+            cmd.add_argument(
+                "--dry-run",
+                action="store_true",
+                help="Validate and show output size without writing",
+            )
         if name in ("convert", "select"):
             cmd.add_argument("--to", choices=("csv", "json"), required=True)
         if name == "select":
-            cmd.add_argument("--column", action="append", required=True, help="Exact column name; repeat to reorder")
+            cmd.add_argument(
+                "--column",
+                action="append",
+                required=True,
+                help="Exact column name; repeat to reorder",
+            )
     return root
 
 
@@ -59,15 +91,16 @@ def main(argv: list[str] | None = None) -> int:
             stream.reconfigure(encoding="utf-8")
     args = parser().parse_args(argv)
     try:
-        if len(args.delimiter) != 1 or args.delimiter in "\r\n\0":
-            raise DataError("delimiter must be a single non-newline character")
+        validate_delimiter(args.delimiter)
         fmt = args.input_format or args.input.suffix.lower().lstrip(".")
         if fmt not in ("csv", "json"):
             raise DataError("unknown input format; use --input-format")
         raw = read_text(args.input)
         table = parse_csv(raw, args.delimiter) if fmt == "csv" else parse_json(raw)
         if args.command == "validate":
-            _json({"valid": True, "rows": len(table.rows), "columns": list(table.columns)})
+            _json(
+                {"valid": True, "rows": len(table.rows), "columns": list(table.columns)}
+            )
             return 0
         if args.command == "summary":
             _json(summarize(table))
@@ -85,11 +118,25 @@ def main(argv: list[str] | None = None) -> int:
                 raise DataError("output already exists; choose a new path")
             if args.output and not args.output.parent.is_dir():
                 raise DataError("output directory does not exist")
-            _json({"valid": True, "dry_run": True, "rows": len(table.rows), "columns": list(table.columns),
-                   "output_bytes": len(content.encode("utf-8")), "writes": 0})
+            _json(
+                {
+                    "valid": True,
+                    "dry_run": True,
+                    "rows": len(table.rows),
+                    "columns": list(table.columns),
+                    "output_bytes": len(content.encode("utf-8")),
+                    "writes": 0,
+                }
+            )
         elif args.output:
             write_new(args.output, content)
-            _json({"written": True, "rows": len(table.rows), "output_bytes": len(content.encode("utf-8"))})
+            _json(
+                {
+                    "written": True,
+                    "rows": len(table.rows),
+                    "output_bytes": len(content.encode("utf-8")),
+                }
+            )
         else:
             sys.stdout.write(content)
         return 0

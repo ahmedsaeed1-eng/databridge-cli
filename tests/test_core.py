@@ -2,8 +2,14 @@ import json
 import unittest
 
 from databridge.core import (
-    DataError, parse_csv, parse_json, render_csv, render_json, render_markdown,
-    select, summarize,
+    DataError,
+    parse_csv,
+    parse_json,
+    render_csv,
+    render_json,
+    render_markdown,
+    select,
+    summarize,
 )
 
 
@@ -23,11 +29,18 @@ class TableTests(unittest.TestCase):
         self.assertEqual(select(table, ["y", "x"]).rows[0], (True, 1))
 
     def test_bad_shape_and_scalars(self):
-        for raw in ('[]', '[{"a":1},{"b":2}]', '[{"a":1,"a":2}]',
-                    '[{"a":NaN}]', '[{"a":1e999}]', '[{"a":[]}]', '[1]'):
+        for raw in (
+            "[]",
+            '[{"a":1},{"b":2}]',
+            '[{"a":1,"a":2}]',
+            '[{"a":NaN}]',
+            '[{"a":1e999}]',
+            '[{"a":[]}]',
+            "[1]",
+        ):
             with self.subTest(raw=raw), self.assertRaises(DataError):
                 parse_json(raw)
-        for raw in ('', 'a,a\nx,y', 'a,b\nx', 'a\n"bad', 'a,\n1,2'):
+        for raw in ("", "a,a\nx,y", "a,b\nx", 'a\n"bad', "a,\n1,2"):
             with self.subTest(raw=raw), self.assertRaises(DataError):
                 parse_csv(raw)
         with self.assertRaises(DataError):
@@ -39,6 +52,22 @@ class TableTests(unittest.TestCase):
         self.assertIn("&lt;script&gt;", rendered)
         self.assertIn(r"a\|b", rendered)
         self.assertNotIn("<script>", rendered)
+
+    def test_invalid_delimiter_and_unicode(self):
+        table = parse_csv("a\n1")
+        for delimiter in ('"', "\n", "", "ab", chr(0xD800)):
+            with self.subTest(delimiter=repr(delimiter)), self.assertRaises(DataError):
+                parse_csv("a\n1", delimiter)
+            with self.assertRaises(DataError):
+                render_csv(table, delimiter)
+        with self.assertRaises(DataError):
+            parse_json('[{"a":"\\ud800"}]')
+        with self.assertRaises(DataError):
+            parse_json('[{"a":' + "9" * 5000 + "}]")
+
+    def test_direct_input_bound(self):
+        with self.assertRaises(DataError):
+            parse_csv("x" * (16 * 1024 * 1024 + 1))
 
     def test_custom_delimiter_and_header_only(self):
         table = parse_csv("a;b\n1;2", ";")

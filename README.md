@@ -2,7 +2,7 @@
 
 # DataBridge CLI
 
-`python >= 3.10` · **0 runtime dependencies** · [MIT](LICENSE) · v0.1.0
+`python >= 3.10` · **0 runtime dependencies** · [MIT](LICENSE) · v0.1.1
 
 [![GitHub stars](https://img.shields.io/github/stars/ahmedsaeed1-eng/databridge-cli?style=flat-square&color=23865c)](https://github.com/ahmedsaeed1-eng/databridge-cli/stargazers)
 
@@ -54,7 +54,7 @@ Optional installation with available setuptools/build dependencies: `python -m p
 | `select --column NAME ... --to csv/json` | Select/reorder explicit columns | CSV or JSON |
 | `markdown` | Escape values into a Markdown table | Markdown |
 
-Conversion, selection and Markdown accept `--output PATH` (new file only) and `--dry-run`. Dry runs compute the output size without writing; validation reports data shape rather than schema or business-rule validity. Input format is inferred by extension or set by `--input-format csv/json`; `--delimiter` changes CSV parsing and CSV output delimiter.
+Conversion, selection and Markdown accept `--output PATH` (new file only) and `--dry-run`. Dry runs compute the output size without writing; validation reports data shape rather than schema or business-rule validity. Input format is inferred by extension or set by `--input-format csv/json`; `--delimiter` changes CSV parsing and CSV output delimiter (must be one non-newline character, not the quote character).
 
 Example dry run:
 
@@ -91,10 +91,13 @@ The byte count varies with data; run the command for the exact count.
 ## Development
 
 ```sh
+python -m pip install ".[test]"
+ruff check databridge tests
+black --check databridge tests
 python -m unittest discover -s tests -v
 ```
 
-The tests exercise the parsers, Unicode, malformed records, selection, Markdown escaping, the real CLI, and non-overwriting dry runs. A CI workflow covers configured Python/OS combinations when enabled; only local results are asserted here.
+The tests exercise the parsers, Unicode, malformed records, selection, Markdown escaping, the real CLI, and non-overwriting dry runs. A property test exercises quoted Unicode CSV round trips across delimiters (75 generated inputs); 13 local tests, Ruff and Black passed on Linux/Python 3.12. CI runs the same checks across configured Python/OS combinations; consult actual remote results.
 
 ## Acknowledgement
 
