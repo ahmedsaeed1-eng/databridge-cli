@@ -4,7 +4,7 @@
 
 `python >= 3.10` · **0 runtime dependencies** · [MIT](LICENSE) · v0.1.1
 
-[![GitHub stars](https://img.shields.io/github/stars/ahmedsaeed1-eng/databridge-cli?style=flat-square&color=23865c)](https://github.com/ahmedsaeed1-eng/databridge-cli/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/ahmedsaeed1-eng/databridge-cli?style=flat-square&color=23865c)](https://github.com/ahmedsaeed1-eng/databridge-cli/stargazers) [![CI](https://github.com/ahmedsaeed1-eng/databridge-cli/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ahmedsaeed1-eng/databridge-cli/actions/workflows/ci.yml) [![MIT](https://img.shields.io/badge/license-MIT-087f8c?style=flat-square)](LICENSE) ![Runtime offline](https://img.shields.io/badge/runtime-offline-648577?style=flat-square)
 
 A local CSV/JSON toolkit built around explicit terminal commands. Validate the shape of a table, inspect columns, convert formats and export Markdown without a spreadsheet application.
 
@@ -102,3 +102,7 @@ The tests exercise the parsers, Unicode, malformed records, selection, Markdown 
 ## Acknowledgement
 
 The idea of predictable command-oriented interfaces was inspired by [HKUDS/CLI-Anything](https://github.com/HKUDS/CLI-Anything). This independently written project uses no source code or assets from that repository and has a narrower local data scope. Original code and original logo are under the [MIT License](LICENSE).
+
+### Distribution
+
+A release workflow is prepared for future PyPI Trusted Publishing and requires explicit dispatch with publishing enabled plus configured publisher authorization. The package is not yet published; use the source installation above.

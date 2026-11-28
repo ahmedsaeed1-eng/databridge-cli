@@ -10,6 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
+authors = [{name = "Ahmed Saeed"}]
 dependencies = []
 
 [project.optional-dependencies]
@@ -17,6 +18,9 @@ test = ["hypothesis>=6,<7", "ruff==0.17.6", "black==26.10.1"]
 
 [project.scripts]
 databridge = "databridge.__main__:main"
+
+[project.urls]
+Repository = "https://github.com/ahmedsaeed1-eng/databridge-cli"
 
 [tool.setuptools.packages.find]
 include = ["databridge*"]

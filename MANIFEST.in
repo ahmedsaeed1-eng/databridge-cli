@@ -1,0 +1,4 @@
+include LICENSE README.md
+recursive-include assets *.svg
+recursive-include examples *.csv
+recursive-include tests *.py
