@@ -9,7 +9,7 @@ import math
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, BinaryIO
 
 MAX_BYTES = 16 * 1024 * 1024
 MAX_ROWS = 100_000
@@ -78,7 +78,11 @@ def read_text(path: Path) -> str:
     if not path.is_file():
         raise DataError("input must be an existing regular file")
     with path.open("rb") as source:
-        data = source.read(MAX_BYTES + 1)
+        return read_stream(source)
+
+
+def read_stream(source: BinaryIO) -> str:
+    data = source.read(MAX_BYTES + 1)
     if len(data) > MAX_BYTES:
         raise DataError(f"input exceeds {MAX_BYTES} bytes")
     try:

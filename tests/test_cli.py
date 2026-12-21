@@ -25,6 +25,29 @@ class CLITests(unittest.TestCase):
             encoding="utf-8",
         )
 
+    def test_stdin_csv_including_utf8_bom(self):
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "databridge",
+                "validate",
+                "-",
+                "--input-format",
+                "csv",
+            ],
+            input=b"\xef\xbb\xbfa,b\r\n1,2\r\n",
+            capture_output=True,
+            cwd=ROOT,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["columns"], ["a", "b"])
+
+    def test_stdin_requires_format(self):
+        result = self.run_cli("validate", "-")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("--input-format", json.loads(result.stderr)["error"])
+
     def test_validate_and_select(self):
         result = self.run_cli("validate", self.csv)
         self.assertEqual(result.returncode, 0, result.stderr)
