@@ -106,3 +106,11 @@ The idea of predictable command-oriented interfaces was inspired by [HKUDS/CLI-A
 ### Distribution
 
 A release workflow is prepared for future PyPI Trusted Publishing and requires explicit dispatch with publishing enabled plus configured publisher authorization. The package is not yet published; use the source installation above.
+
+### Pipe input without a temporary file
+
+Use `-` and an explicit `--input-format`. The same UTF-8 and size limits apply.
+
+```sh
+databridge validate - --input-format csv < examples/inventory.csv
+```

@@ -13,6 +13,7 @@ from .core import (
     DataError,
     parse_csv,
     parse_json,
+    read_stream,
     read_text,
     render_csv,
     render_json,
@@ -37,7 +38,7 @@ def parser() -> argparse.ArgumentParser:
         ("markdown", "Export a Markdown table"),
     ):
         cmd = sub.add_parser(name, help=desc)
-        cmd.add_argument("input", type=Path)
+        cmd.add_argument("input", type=Path, help="Input file or - for stdin")
         cmd.add_argument(
             "--input-format",
             choices=("csv", "json"),
@@ -95,7 +96,11 @@ def main(argv: list[str] | None = None) -> int:
         fmt = args.input_format or args.input.suffix.lower().lstrip(".")
         if fmt not in ("csv", "json"):
             raise DataError("unknown input format; use --input-format")
-        raw = read_text(args.input)
+        raw = (
+            read_stream(sys.stdin.buffer)
+            if args.input == Path("-")
+            else read_text(args.input)
+        )
         table = parse_csv(raw, args.delimiter) if fmt == "csv" else parse_json(raw)
         if args.command == "validate":
             _json(
